@@ -2428,40 +2428,63 @@
   <!-- jQuery-->
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
 
-  <!-- Materialize - Compiled and minified JavaScript-->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.95.3/js/materialize.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.95.3/js/materialize.min.js"></script>
+
 <script>
-  $(document).ready(function () {
-    // custom scroll handler
-    $(window).on("scroll", function () {
-      var scrollPos = $(window).scrollTop();
-      $(".scrollspy").each(function () {
-        var sectionTop = $(this).offset().top - 60; // adjust for fixed nav height
-        var sectionBottom = sectionTop + $(this).outerHeight();
+$(document).ready(function () {
 
-        if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
-          var id = $(this).attr("id");
-          $("ul.side-nav li a").removeClass("active");
-          $("ul.side-nav li a[href='#" + id + "']").addClass("active");
-        }
-      });
-    });
+    // Initialize ScrollSpy
+    $('.scrollspy').scrollSpy();
 
-    // highlight immediately on click
-    $("ul.side-nav li a").on("click", function () {
-      $("ul.side-nav li a").removeClass("active");
-      $(this).addClass("active");
-    });
-
-    // sideNav init
+    // Mobile Menu
     $(".button-collapse").sideNav({
-      menuWidth: 190,
-      edge: "left",
-      closeOnClick: true
+        menuWidth: 190,
+        edge: "left",
+        closeOnClick: true
     });
-  });
-</script>
 
+    // Smooth Scrolling
+    $("ul.side-nav li a").click(function(e) {
+
+        var target = $(this.hash);
+
+        if(target.length){
+
+            e.preventDefault();
+
+            $('html, body').animate({
+                scrollTop: target.offset().top
+            }, 600);
+
+            $("ul.side-nav li a").removeClass("active");
+            $(this).addClass("active");
+        }
+    });
+
+    // Active Navigation Highlight
+    $(window).on("scroll", function () {
+
+        var scrollPos = $(document).scrollTop();
+
+        $('.scrollspy').each(function () {
+
+            var currLink = $("a[href='#" + $(this).attr("id") + "']");
+            var refElement = $(this);
+
+            if (
+                refElement.position().top <= scrollPos + 100 &&
+                refElement.position().top + refElement.height() > scrollPos + 100
+            ) {
+
+                $('ul.side-nav li a').removeClass("active");
+                currLink.addClass("active");
+
+            }
+        });
+    });
+
+});
+</script>
 
 </body>
 
