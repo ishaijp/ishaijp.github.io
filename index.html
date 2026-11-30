@@ -286,7 +286,13 @@
 <main>
 
   <!-- Hero Section -->
-  <section id="intro" class="section scrollspy">
+  <section id="intro" class="section scrollspy"
+         style="
+            min-height:100vh;
+            padding-top:60px;
+            padding-bottom:120px;
+            overflow:hidden;
+         ">
 
     <div class="overlay"></div>
 
@@ -294,8 +300,13 @@
 
       <div class="col-md-9">
 
-        <div class="content section-padding valign"
-             style="margin-left:10%; margin-top:50px;">
+        <div class="content section-padding"
+     style="
+       margin-left:10%;
+       margin-top:50px;
+       padding-bottom:120px;
+       max-width:950px;
+     ">
 
           <div class="caption">
 
@@ -328,15 +339,16 @@
 
           <!-- Research Snapshot -->
 
-          <div style="
-              background:rgba(255,255,255,0.12);
-              border-left:4px solid #26a69a;
-              padding:18px 22px;
-              margin:25px 0;
-              max-width:750px;
-              color:#ffffff;
-              border-radius:6px;
-              backdrop-filter:blur(4px);">
+         <div style="
+    background:rgba(255,255,255,0.10);
+    border-left:4px solid #26a69a;
+    padding:18px 22px;
+    margin:30px 0;
+    max-width:800px;
+    color:#ffffff;
+    border-radius:6px;
+    position:relative;
+    z-index:2;">
 
             <h6 style="
                 margin-top:0;
@@ -2454,59 +2466,35 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.95.3/js/materialize.min.js"></script>
 
 <script>
-$(document).ready(function () {
-
-    // Initialize ScrollSpy
-    $('.scrollspy').scrollSpy();
-
-    // Mobile Menu
-    $(".button-collapse").sideNav({
-        menuWidth: 190,
-        edge: "left",
-        closeOnClick: true
-    });
-
-    // Smooth Scrolling
-    $("ul.side-nav li a").click(function(e) {
-
-        var target = $(this.hash);
-
-        if(target.length){
-
-            e.preventDefault();
-
-            $('html, body').animate({
-                scrollTop: target.offset().top
-            }, 600);
-
-            $("ul.side-nav li a").removeClass("active");
-            $(this).addClass("active");
-        }
-    });
-
-    // Active Navigation Highlight
+  $(document).ready(function () {
+    // custom scroll handler
     $(window).on("scroll", function () {
+      var scrollPos = $(window).scrollTop();
+      $(".scrollspy").each(function () {
+        var sectionTop = $(this).offset().top - 60; // adjust for fixed nav height
+        var sectionBottom = sectionTop + $(this).outerHeight();
 
-        var scrollPos = $(document).scrollTop();
-
-        $('.scrollspy').each(function () {
-
-            var currLink = $("a[href='#" + $(this).attr("id") + "']");
-            var refElement = $(this);
-
-            if (
-                refElement.position().top <= scrollPos + 100 &&
-                refElement.position().top + refElement.height() > scrollPos + 100
-            ) {
-
-                $('ul.side-nav li a').removeClass("active");
-                currLink.addClass("active");
-
-            }
-        });
+        if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+          var id = $(this).attr("id");
+          $("ul.side-nav li a").removeClass("active");
+          $("ul.side-nav li a[href='#" + id + "']").addClass("active");
+        }
+      });
     });
 
-});
+    // highlight immediately on click
+    $("ul.side-nav li a").on("click", function () {
+      $("ul.side-nav li a").removeClass("active");
+      $(this).addClass("active");
+    });
+
+    // sideNav init
+    $(".button-collapse").sideNav({
+      menuWidth: 230,
+      edge: "left",
+      closeOnClick: true
+    });
+  });
 </script>
 
 </body>
