@@ -84,6 +84,60 @@ section.section,
   color: #f8fafc !important;
 }
 
+/* Override any inline #f8f9fa or #f7f7f7 boxes across the entire site */
+div[style*="background:#f8f9fa"],
+div[style*="background:#f7f7f7"],
+div[style*="background: #f8f9fa"],
+div[style*="background: #f7f7f7"] {
+  background: rgba(15, 23, 42, 0.65) !important;
+  border-left: 4px solid #38bdf8 !important;
+  border-radius: 8px;
+  color: #f1f5f9 !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Make sure list items and headings inside those boxes stay light */
+#publications li,
+#publications h5,
+#awards p {
+  color: #f1f5f9 !important;
+}
+
+/* 1. Style all .card containers across the site (Projects, Education, Experience, Fellowship, Membership) */
+.card,
+.card .card-content,
+.card .card-reveal {
+  background-color: rgba(15, 23, 42, 0.68) !important;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #f1f5f9 !important;
+  backdrop-filter: blur(8px);
+}
+
+/* 2. Fix Materialize striped tables (Fellowship, Membership, Certifications) */
+table.striped > tbody > tr:nth-child(odd) {
+  background-color: rgba(56, 189, 248, 0.1) !important;
+}
+
+table.striped > tbody > tr:nth-child(even) {
+  background-color: rgba(15, 23, 42, 0.4) !important;
+}
+
+table td,
+table th,
+table strong {
+  color: #f1f5f9 !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2) !important;
+}
+
+/* 3. Override inline color:#333 and Materialize grey-text classes so all text is readable */
+p[style*="color:#333"],
+p[style*="color: #333"],
+.grey-text,
+.grey-text.text-darken-2,
+.grey-text.text-darken-4,
+.brown-text {
+  color: #e2e8f0 !important;
+}
 
 #intro {
     min-height: 100vh;
