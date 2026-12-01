@@ -159,32 +159,39 @@ ul.side-nav .profile-pic {
   box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
 }
 
-/* 2. Sidebar Links, Icons, and Hover/Active States (High-Contrast White) */
-ul.side-nav li a,
-ul.side-nav li a span {
+/* 2. Force High-Contrast Crisp White Text & Bright Icons (Beats .teal-text & .table-of-contents) */
+ul.side-nav.fixed li.bold > a.teal-text,
+ul.side-nav.fixed li.bold > a.teal-text > span,
+ul.side-nav li.bold > a,
+ul.side-nav li.bold > a > span,
+.table-of-contents a {
   color: #ffffff !important;
-  font-weight: 500 !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
-  opacity: 1 !important;
-  transition: all 0.25s ease;
-}
-
-ul.side-nav li a i {
-  color: #7dd3fc !important; /* Bright luminous sky-cyan icons */
-  opacity: 1 !important;
-}
-
-ul.side-nav li:hover,
-ul.side-nav li.active,
-ul.side-nav a.active {
-  background-color: rgba(56, 189, 248, 0.25) !important;
-  border-left: 4px solid #7dd3fc !important;
-}
-
-ul.side-nav li:hover a span,
-ul.side-nav a.active span {
-  color: #7dd3fc !important;
   font-weight: 600 !important;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9) !important;
+  opacity: 1 !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+ul.side-nav.fixed li.bold > a.teal-text > i,
+ul.side-nav li.bold > a > i {
+  color: #38bdf8 !important;
+  opacity: 1 !important;
+}
+
+/* Hover and Active Scrollspy State */
+ul.side-nav.fixed li.bold:hover,
+ul.side-nav.fixed li.bold > a.active,
+ul.side-nav li.bold:hover,
+ul.side-nav li.bold > a.active {
+  background-color: rgba(56, 189, 248, 0.22) !important;
+  border-left: 4px solid #38bdf8 !important;
+}
+
+ul.side-nav.fixed li.bold:hover > a > span,
+ul.side-nav.fixed li.bold > a.active > span {
+  color: #7dd3fc !important;
+  font-weight: 700 !important;
 }
 
 /* 3. Mobile Top Navigation Bar (High-Contrast) */
