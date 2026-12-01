@@ -71,7 +71,7 @@
 </head>
 
 <body>
-	<div id="tsparticles"></div>
+	<canvas id="bg-canvas"></canvas>
 
   <!-- DESKTOP NAVIGATION -->
   <nav class="hide-on-small-only">
@@ -2650,33 +2650,71 @@
     });
   });
 </script>
-
-<script src="https://jsdelivr.net"></script>
-<script>
-  tsParticles.load("tsparticles", {
-    particles: {
-      number: { value: 60 },
-      color: { value: "#3b82f6" }, // Adjust hex code to match your theme
-      links: {
-        enable: true,
-        color: "#3b82f6",
-        distance: 150,
-        opacity: 0.4
-      },
-      move: {
-        enable: true,
-        speed: 1.5
-      },
-      size: { value: { min: 1, max: 3 } }
-    },
-    interactivity: {
-      events: {
-        onHover: { enable: true, mode: "grab" } // Connects lines to cursor
-      }
-    }
-  });
-</script>
 	
+<script>
+  const canvas = document.getElementById("bg-canvas");
+  const ctx = canvas.getContext("2d");
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  const mouse = { x: null, y: null };
+  window.addEventListener("mousemove", (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  const dots = Array.from({ length: 55 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 1.2,
+    vy: (Math.random() - 0.5) * 1.2
+  }));
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    dots.forEach((d, i) => {
+      d.x += d.vx;
+      d.y += d.vy;
+      if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+      if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+
+      ctx.fillStyle = "rgba(59, 130, 246, 0.7)";
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (let j = i + 1; j < dots.length; j++) {
+        const dist = Math.hypot(d.x - dots[j].x, d.y - dots[j].y);
+        if (dist < 130) {
+          ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - dist / 130) * 0.45})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(dots[j].x, dots[j].y);
+          ctx.stroke();
+        }
+      }
+
+      if (mouse.x !== null) {
+        const mDist = Math.hypot(d.x - mouse.x, d.y - mouse.y);
+        if (mDist < 160) {
+          ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - mDist / 160) * 0.6})`;
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+      }
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
 
 </body>
 
