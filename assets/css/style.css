@@ -159,46 +159,53 @@ ul.side-nav .profile-pic {
   box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
 }
 
-/* 2. Sidebar Links, Icons, and Hover/Active States */
+/* 2. Sidebar Links, Icons, and Hover/Active States (High-Contrast White) */
 ul.side-nav li a,
 ul.side-nav li a span {
-  color: #e2e8f0 !important;
+  color: #ffffff !important;
+  font-weight: 500 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  opacity: 1 !important;
   transition: all 0.25s ease;
 }
 
 ul.side-nav li a i {
-  color: #38bdf8 !important;
+  color: #7dd3fc !important; /* Bright luminous sky-cyan icons */
+  opacity: 1 !important;
 }
 
 ul.side-nav li:hover,
 ul.side-nav li.active,
 ul.side-nav a.active {
-  background-color: rgba(56, 189, 248, 0.15) !important;
-  border-left: 4px solid #38bdf8 !important;
+  background-color: rgba(56, 189, 248, 0.25) !important;
+  border-left: 4px solid #7dd3fc !important;
 }
 
 ul.side-nav li:hover a span,
 ul.side-nav a.active span {
-  color: #38bdf8 !important;
+  color: #7dd3fc !important;
+  font-weight: 600 !important;
 }
 
-/* 3. Mobile Top Navigation Bar */
+/* 3. Mobile Top Navigation Bar (High-Contrast) */
 nav.trigger {
-  background: rgba(8, 47, 73, 0.92) !important;
+  background: rgba(8, 47, 73, 0.96) !important;
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.35);
 }
 
 nav.trigger .button-collapse i {
-  color: #38bdf8 !important;
+  color: #ffffff !important;
 }
 
 nav.trigger .name-title #name {
-  color: #38bdf8 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
 }
 
 nav.trigger .name-title .black-text {
-  color: #cbd5e1 !important; /* Changes black subtitle on mobile to readable silver-blue */
+  color: #bae6fd !important; /* Crisp bright sky-blue subtitle */
+  font-weight: 400 !important;
 }
 
 /* Fix spacing and overlap between card headings and tables in Fellowship & Membership */
