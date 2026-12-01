@@ -55,6 +55,36 @@ a {
   color: #38bdf8 !important;
 }
 
+/* 1. Remove the green background block behind "Ishrat Jahan" and make the text glow sky-blue */
+#intro h2 span.teal {
+  background-color: transparent !important;
+  color: #38bdf8 !important;
+  font-weight: 600;
+}
+
+/* 2. Remove solid white backgrounds from all sections and containers */
+section.section,
+#about,
+.container,
+.flow-text {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* 3. Ensure the About paragraph text is readable light-white against the deep sky */
+#about p,
+#about li {
+  color: #e2e8f0 !important;
+}
+
+/* 4. Style the section title bar ("About", "Publications", etc.) in deep cosmic blue instead of green */
+.page-title.teal {
+  background-color: rgba(2, 132, 199, 0.35) !important;
+  border-left: 5px solid #38bdf8;
+  color: #f8fafc !important;
+}
+
+
 #intro {
     min-height: 100vh;
     height: auto;
