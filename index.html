@@ -71,6 +71,7 @@
 </head>
 
 <body>
+	<div id="tsparticles"></div>
 
   <!-- DESKTOP NAVIGATION -->
   <nav class="hide-on-small-only">
@@ -2649,6 +2650,33 @@
     });
   });
 </script>
+
+<script src="https://jsdelivr.net"></script>
+<script>
+  tsParticles.load("tsparticles", {
+    particles: {
+      number: { value: 60 },
+      color: { value: "#3b82f6" }, // Adjust hex code to match your theme
+      links: {
+        enable: true,
+        color: "#3b82f6",
+        distance: 150,
+        opacity: 0.4
+      },
+      move: {
+        enable: true,
+        speed: 1.5
+      },
+      size: { value: { min: 1, max: 3 } }
+    },
+    interactivity: {
+      events: {
+        onHover: { enable: true, mode: "grab" } // Connects lines to cursor
+      }
+    }
+  });
+</script>
+	
 
 </body>
 
