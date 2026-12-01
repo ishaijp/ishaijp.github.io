@@ -201,6 +201,39 @@ nav.trigger .name-title .black-text {
   color: #cbd5e1 !important; /* Changes black subtitle on mobile to readable silver-blue */
 }
 
+/* Fix spacing and overlap between card headings and tables in Fellowship & Membership */
+.card .card-content .card-title {
+  display: block !important;
+  line-height: 1.4 !important;
+  margin-bottom: 8px !important;
+  position: relative !important;
+}
+
+.card .card-content h5 {
+  display: block !important;
+  margin-top: 0 !important;
+  margin-bottom: 20px !important;
+  line-height: 1.4 !important;
+  position: relative !important;
+  clear: both !important;
+}
+
+.card .card-content table {
+  display: table !important;
+  width: 100% !important;
+  margin-top: 15px !important;
+  position: relative !important;
+  z-index: 2 !important;
+  clear: both !important;
+}
+
+.card .card-content table td {
+  padding: 12px 15px !important;
+  vertical-align: top !important;
+  line-height: 1.5 !important;
+}
+
+
 #intro {
     min-height: 100vh;
     height: auto;
