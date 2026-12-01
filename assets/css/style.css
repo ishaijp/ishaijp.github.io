@@ -139,6 +139,68 @@ p[style*="color: #333"],
   color: #e2e8f0 !important;
 }
 
+/* 1. Desktop Sidebar & Mobile Slide-out Drawer */
+ul.side-nav,
+ul.side-nav.fixed,
+#slide-out {
+  background: linear-gradient(180deg, #082f49 0%, #020617 100%) !important;
+  border-right: 1px solid rgba(56, 189, 248, 0.25) !important;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Profile picture border & logo area at the top of the sidebar */
+ul.side-nav li.logo {
+  background-color: rgba(15, 23, 42, 0.6) !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25) !important;
+}
+
+ul.side-nav .profile-pic {
+  border: 2px solid #38bdf8 !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+}
+
+/* 2. Sidebar Links, Icons, and Hover/Active States */
+ul.side-nav li a,
+ul.side-nav li a span {
+  color: #e2e8f0 !important;
+  transition: all 0.25s ease;
+}
+
+ul.side-nav li a i {
+  color: #38bdf8 !important;
+}
+
+ul.side-nav li:hover,
+ul.side-nav li.active,
+ul.side-nav a.active {
+  background-color: rgba(56, 189, 248, 0.15) !important;
+  border-left: 4px solid #38bdf8 !important;
+}
+
+ul.side-nav li:hover a span,
+ul.side-nav a.active span {
+  color: #38bdf8 !important;
+}
+
+/* 3. Mobile Top Navigation Bar */
+nav.trigger {
+  background: rgba(8, 47, 73, 0.92) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+nav.trigger .button-collapse i {
+  color: #38bdf8 !important;
+}
+
+nav.trigger .name-title #name {
+  color: #38bdf8 !important;
+}
+
+nav.trigger .name-title .black-text {
+  color: #cbd5e1 !important; /* Changes black subtitle on mobile to readable silver-blue */
+}
+
 #intro {
     min-height: 100vh;
     height: auto;
