@@ -328,10 +328,27 @@
 
           <div class="caption">
 
-            <h2>
-              Hi, I'm
-              <span class="teal">Ishrat Jahan</span>
-            </h2>
+            <style>
+  @keyframes cosmicShimmer {
+    0% { background-position: 0% 50%; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.4)); }
+    50% { background-position: 100% 50%; filter: drop-shadow(0 0 18px rgba(125, 211, 252, 0.85)); }
+    100% { background-position: 0% 50%; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.4)); }
+  }
+</style>
+
+<h2 style="color: #ffffff; font-weight: 400;">
+  Hi, I'm
+  <span style="
+    background: linear-gradient(90deg, #38bdf8, #e0f2fe, #7dd3fc, #0284c7, #38bdf8);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+    display: inline-block;
+    animation: cosmicShimmer 4s ease-in-out infinite;
+  ">Ishrat Jahan</span>
+</h2>
+
 
             <h5 style="color:#fff;">
               <span class="typing"
