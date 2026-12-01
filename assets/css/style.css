@@ -4,8 +4,10 @@
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: -1; /* Keeps it behind your text and images */
+  z-index: 9999; /* Temporarily puts particles ON TOP of everything */
+  pointer-events: none; /* Lets you click buttons/links underneath */
 }
+
 
 
 #intro {
