@@ -2300,23 +2300,6 @@
 
     </div>
 
-    <h5 class="teal-text" style="margin-top:40px;">
-      Membership Certificate
-    </h5>
-
-    <div class="card">
-
-      <div class="card-content">
-
-        <embed src="assets/resume/ictesb_member_certificate.pdf"
-               type="application/pdf"
-               width="100%"
-               height="600px" />
-
-      </div>
-
-    </div>
-
   </div>
 
 </section>
@@ -2676,6 +2659,15 @@
 
       </a>
 
+	      <br><br>
+
+    <p style="font-size:14px;color:#757575;">
+        © <span id="year"></span> Ishrat Jahan. All Rights Reserved.
+        <br>
+        Portfolio last updated on
+        <span id="updated"></span>
+    </p>	
+
     </div>
 
   </div>
@@ -2683,6 +2675,20 @@
 </section>	
 
   </main>
+
+<script>
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+const modified = new Date(document.lastModified);
+
+document.getElementById("updated").textContent =
+    modified.toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
+</script>	
 
 <!-- typed.js -->
 <script src="assets/vendor/typed.js/typed.min.js"></script>
