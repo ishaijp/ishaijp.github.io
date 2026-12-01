@@ -2755,6 +2755,24 @@
   }
   animate();
 </script>
+	<style>
+  html body nav ul.side-nav.fixed.table-of-contents li.bold a.waves-effect,
+  html body nav ul.side-nav.fixed.table-of-contents li.bold a.waves-effect span,
+  html body #slide-out li.bold a.waves-effect,
+  html body #slide-out li.bold a.waves-effect span {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    text-shadow: 0 0 8px rgba(56, 189, 248, 0.9), 0 1px 3px rgba(0, 0, 0, 0.95) !important;
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.side-nav a, .side-nav a span').forEach(el => {
+    el.style.setProperty('color', '#ffffff', 'important');
+    el.style.setProperty('text-shadow', '0 0 8px rgba(56, 189, 248, 0.9)', 'important');
+  });
+</script>
+
 
 </body>
 
