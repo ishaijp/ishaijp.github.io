@@ -3,9 +3,7 @@ li.scholar-mini{
     font-size:11px;
     color:#e5e7eb;
 
-padding-top: -15px;
-padding-bottom: -15px;
-margin: 0 0px;
+margin: -6px -6px;
 
     border-bottom:1px solid rgba(56,189,248,0.3);
 }
