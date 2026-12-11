@@ -1,3 +1,7 @@
+.side-nav li.scholar-mini{
+    min-height:unset !important;
+    height:auto !important;
+}
 li.logo{
     margin-bottom:0 !important;
     padding-bottom:0 !important;
