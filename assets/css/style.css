@@ -1,18 +1,12 @@
+/* Compact Scholar Stats */
 .side-nav li.scholar-mini{
-    min-height:unset !important;
+    display:block !important;
     height:auto !important;
-}
-li.logo{
-    margin-bottom:0 !important;
-    padding-bottom:0 !important;
-}
+    min-height:0 !important;
+    line-height:1 !important;
 
-.profile-pic{
-    margin-bottom:0 !important;
-}
-
-li.scholar-mini{
-    display:block;
+    padding:2px 0 3px 0 !important;
+    margin:-12px 12px 6px 12px !important;
 
     text-align:center;
     white-space:nowrap;
@@ -21,16 +15,32 @@ li.scholar-mini{
     font-weight:500;
     color:#e5e7eb;
 
-    padding:1px 0 1px 0 !important;
-    margin:-6px 12px 8px 12px !important;
-
     border-bottom:1px solid rgba(56,189,248,0.35);
 }
 
-li.scholar-mini strong{
+.side-nav li.scholar-mini strong{
     color:#38bdf8;
     font-weight:700;
 }
+
+.side-nav li.scholar-mini a{
+    display:inline !important;
+    height:auto !important;
+    line-height:1 !important;
+    padding:0 !important;
+    margin:0 !important;
+    color:inherit !important;
+}
+
+.side-nav li.logo{
+    margin-bottom:0 !important;
+    padding-bottom:0 !important;
+}
+
+.side-nav .profile-pic{
+    margin-bottom:0 !important;
+}
+
 
 body {
   color: #f1f5f9; /* Light text so it reads clearly against the deep sky */
